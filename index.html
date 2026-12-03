@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7567d8">
+  <title>Lens Lab | ห้องทดลองแสงและเลนส์ ม.3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-icon">🔎</span><span><b>Lens Lab</b><small>ห้องทดลองแสงและเลนส์ ม.3</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู">☰</button>
+  <nav id="mainNav">
+    <a href="#home">หน้าแรก</a><a href="#learn">บทเรียน</a><a href="#pretest">Pre-test</a>
+    <a href="#lab">Simulation Lab</a><a href="#posttest">Post-test</a><a href="#teacher">ระบบครู</a>
+  </nav>
+  <button class="btn btn-small btn-outline" id="loginOpen">เข้าสู่ระบบ</button>
+</header>
+<main>
+<section id="home" class="hero section">
+  <div class="hero-copy">
+    <span class="eyebrow">✨ SCIENCE • GRADE 9</span>
+    <h1>สนุกกับโลกของ<br><em>แสงและเลนส์</em></h1>
+    <p>เรียนรู้ ทดลอง และค้นพบการเกิดภาพด้วยตัวเอง ผ่านห้องทดลองเสมือนจริง</p>
+    <div class="hero-actions"><a class="btn" href="#lab">เริ่มทดลองเลย <span>→</span></a><a class="btn btn-soft" href="#learn">อ่านบทเรียน</a></div>
+    <div class="hero-note">💡 เรียนรู้ได้ทุกที่ • ทดลองได้ไม่จำกัด</div>
+  </div>
+  <div class="hero-art"><div class="sun"></div><div class="lens-illustration"><span></span></div><div class="spark s1">✦</div><div class="spark s2">✧</div><div class="art-label">LIGHT<br>& LENS</div></div>
+</section>
+<section class="quick-stats">
+  <div><span>📚</span><b>บทเรียนเข้าใจง่าย</b><small>สรุปเนื้อหาสำคัญ</small></div>
+  <div><span>🧪</span><b>ทดลองเสมือนจริง</b><small>ปรับค่าด้วยตัวเอง</small></div>
+  <div><span>📝</span><b>วัดผลการเรียนรู้</b><small>Pre-test และ Post-test</small></div>
+</section>
+<section id="learn" class="section">
+  <div class="section-heading"><span class="eyebrow">LEARN WITH FUN</span><h2>มาทำความรู้จักกับเลนส์กัน! <span>🌈</span></h2><p>เลือกหัวข้อเพื่อทบทวนความรู้ก่อนเข้าห้องทดลอง</p></div>
+  <div class="learn-grid">
+    <article class="learn-card blue"><div class="card-emoji">🔍</div><h3>เลนส์นูน</h3><p>เลนส์รวมแสง มีส่วนกลางหนากว่าขอบ สามารถให้ภาพจริงหรือภาพเสมือนได้</p><button class="text-btn" data-open="convex">เรียนรู้เพิ่มเติม →</button></article>
+    <article class="learn-card pink"><div class="card-emoji">🪞</div><h3>เลนส์เว้า</h3><p>เลนส์กระจายแสง มีส่วนกลางบางกว่าขอบ ให้ภาพเสมือน หัวตั้ง และขนาดเล็กลง</p><button class="text-btn" data-open="concave">เรียนรู้เพิ่มเติม →</button></article>
+    <article class="learn-card yellow"><div class="card-emoji">📐</div><h3>สมการเลนส์บาง</h3><p>ใช้ความสัมพันธ์ระหว่างความยาวโฟกัส ระยะวัตถุ และระยะภาพ</p><button class="text-btn" data-open="equation">เรียนรู้เพิ่มเติม →</button></article>
+  </div>
+  <div id="lessonDetail" class="lesson-detail hidden"></div>
+</section>
+<section id="pretest" class="section tinted">
+  <div class="section-heading"><span class="eyebrow">BEFORE LEARNING</span><h2>Pre-test <span>📝</span></h2><p>ลองทดสอบความรู้ก่อนเริ่มเรียน จำนวน 5 ข้อ</p></div>
+  <div class="quiz-panel"><div class="quiz-top"><b>แบบทดสอบก่อนเรียน</b><span class="pill">5 คะแนน</span></div><div id="preQuiz"></div><button class="btn" id="submitPre">ส่งคำตอบ Pre-test</button><p id="preResult" class="result"></p></div>
+</section>
+<section id="lab" class="section">
+  <div class="section-heading"><span class="eyebrow">VIRTUAL EXPERIMENT</span><h2>Simulation Lab <span>🧪</span></h2><p>ปรับค่าตัวแปร แล้วสังเกตการเกิดภาพจากเลนส์ทั้งสองชนิด</p></div>
+  <div class="lab-controls">
+    <div class="control-card">
+      <label>ชนิดของเลนส์</label><div class="segmented"><button class="active" data-lens="convex">เลนส์นูน</button><button data-lens="concave">เลนส์เว้า</button></div>
+      <label for="objectDistance">ระยะวัตถุ (dₒ) <b id="objectValue">30 cm</b></label><input id="objectDistance" type="range" min="5" max="100" value="30">
+      <label for="focalLength">ความยาวโฟกัส (|f|) <b id="focalValue">15 cm</b></label><input id="focalLength" type="range" min="5" max="40" value="15">
+      <div class="preset-row"><button class="chip" data-preset="1">วัตถุไกลกว่า 2F</button><button class="chip" data-preset="2">วัตถุที่ 2F</button><button class="chip" data-preset="3">วัตถุระหว่าง F–2F</button></div>
+      <p class="hint">💡 เลื่อนแถบเพื่อเปลี่ยนตำแหน่งวัตถุและความยาวโฟกัส</p>
+    </div>
+    <div class="simulation-card">
+      <div class="sim-heading"><b>แผนภาพการเกิดภาพ</b><span class="pill" id="lensBadge">เลนส์นูน</span></div>
+      <svg id="rayDiagram" viewBox="0 0 760 330" role="img" aria-label="แผนภาพรังสีของเลนส์"></svg>
+      <div class="image-info" id="imageInfo"></div>
+    </div>
+  </div>
+  <div class="lab-task">
+    <div><span class="eyebrow">YOUR MISSION</span><h3>ภารกิจนักวิทยาศาสตร์ 🔬</h3><p>กำหนดค่าจากโจทย์ แล้วคำนวณระยะภาพและบันทึกผลการทดลอง</p></div>
+    <div class="task-grid"><label>เลือกโจทย์<select id="taskSelect"><option value="0">โจทย์ 1: เลนส์นูน f = 10 cm, dₒ = 30 cm</option><option value="1">โจทย์ 2: เลนส์นูน f = 15 cm, dₒ = 20 cm</option><option value="2">โจทย์ 3: เลนส์เว้า f = 10 cm, dₒ = 30 cm</option><option value="3">โจทย์ 4: เลนส์เว้า f = 15 cm, dₒ = 25 cm</option></select></label><div class="task-given" id="taskGiven"></div></div>
+    <div class="answer-grid"><label>ระยะภาพที่คำนวณได้ (cm)<input id="studentDi" type="number" step="0.1" placeholder="กรอกคำตอบ"></label><label>ลักษณะภาพ<select id="studentImage"><option value="">เลือกคำตอบ</option><option>ภาพจริง หัวกลับ</option><option>ภาพเสมือน หัวตั้ง</option></select></label></div>
+    <label>บันทึกสิ่งที่สังเกต<textarea id="labNote" rows="3" placeholder="เมื่อเปลี่ยนระยะวัตถุ พบว่า..."></textarea></label>
+    <button class="btn" id="saveLab">บันทึกผลการทดลอง</button><span id="labSaveMsg" class="result"></span>
+  </div>
+</section>
+<section id="posttest" class="section tinted">
+  <div class="section-heading"><span class="eyebrow">AFTER LEARNING</span><h2>Post-test <span>🏆</span></h2><p>ทดสอบความเข้าใจหลังจากเรียนรู้และทดลองแล้ว</p></div>
+  <div class="quiz-panel"><div class="quiz-top"><b>แบบทดสอบหลังเรียน</b><span class="pill">5 คะแนน</span></div><div id="postQuiz"></div><button class="btn" id="submitPost">ส่งคำตอบ Post-test</button><p id="postResult" class="result"></p></div>
+</section>
+<section id="teacher" class="section">
+  <div class="section-heading"><span class="eyebrow">TEACHER CORNER</span><h2>พื้นที่สำหรับคุณครู <span>👩‍🏫</span></h2><p>จัดการข้อมูลนักเรียน ดูผลการเรียน และจัดการสื่อการสอน</p></div>
+  <div class="teacher-gate" id="teacherGate"><p>🔐 ส่วนนี้สำหรับครูผู้สอน กรุณาเข้าสู่ระบบครู</p><button class="btn" id="teacherLogin">เข้าสู่ระบบครู</button></div>
+  <div id="teacherPanel" class="hidden">
+    <div class="teacher-tabs"><button class="active" data-tab="students">ข้อมูลนักเรียน</button><button data-tab="results">ผลการเรียน</button><button data-tab="media">จัดการสื่อ</button></div>
+    <div id="teacherContent"></div>
+  </div>
+</section>
+</main>
+<footer><b>🔎 Lens Lab</b><span>สื่อการเรียนรู้วิทยาศาสตร์ เรื่องแสงและเลนส์ ระดับชั้น ม.3</span><small>เรียนรู้ผ่านการลงมือทดลอง ✨</small></footer>
+<div class="modal hidden" id="studentModal"><div class="modal-box"><button class="close" data-close>×</button><span class="eyebrow">STUDENT ACCESS</span><h2>ยินดีต้อนรับนักเรียน 👋</h2><p>กรอกข้อมูลเพื่อบันทึกผลการเรียนรายบุคคล</p><label>ชื่อ-นามสกุล<input id="studentName" placeholder="เช่น เด็กชายรักเรียน ใจดี"></label><div class="two-input"><label>เลขที่<input id="studentNo" type="number" min="1" placeholder="เลขที่"></label><label>ห้องเรียน<input id="studentClass" placeholder="เช่น ม.3/1"></label></div><label>รหัสเข้าชั้นเรียน (ถ้ามี)<input id="classCode" placeholder="รหัสที่คุณครูแจ้ง"></label><button class="btn full" id="studentEnter">เข้าสู่ระบบนักเรียน</button><p id="studentMsg" class="result"></p></div></div>
+<div class="modal hidden" id="teacherModal"><div class="modal-box"><button class="close" data-close>×</button><span class="eyebrow">TEACHER LOGIN</span><h2>เข้าสู่ระบบคุณครู 🔐</h2><label>อีเมลครู<input id="teacherEmail" type="email" placeholder="อีเมลครู"></label><label>รหัสผ่าน<input id="teacherPassword" type="password" placeholder="รหัสผ่าน"></label><button class="btn full" id="teacherEnter">เข้าสู่ระบบ</button><p id="teacherMsg" class="result"></p></div></div>
+</body></html>
