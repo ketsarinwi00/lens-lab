@@ -3,5 +3,5 @@
 window.APP_CONFIG = {
   SUPABASE_URL: "https://jjjfkcvgwordtvptbcwv.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_GqZrDBzO-oJ5dh7H83QaTA_GHbqSiJq",
-  CLASS_CODE: "" // กำหนดรหัสห้องเรียนได้ เช่น SCIENCE69 (เว้นว่างเพื่อไม่บังคับ)
+  CLASS_CODE: "scim3" // กำหนดรหัสห้องเรียนได้ เช่น SCIENCE69 (เว้นว่างเพื่อไม่บังคับ)
 };
